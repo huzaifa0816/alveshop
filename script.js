@@ -163,10 +163,10 @@ async function updateAuthButton() {
 };
   } else {
     loginButton.textContent = "Login";
-    loginButton.onclick = function (e) {
-      e.preventDefault();
-      openAuthModal();
-    };
+   loginButton.onclick = function (e) {
+  e.preventDefault();
+  showLoginAnimation();
+};
   }
 }
 
@@ -333,10 +333,10 @@ document.addEventListener("click", function (e) {
 
   if (!menu) return;
 
-  // Keep the menu open when clicking inside it
+
   if (menu.contains(e.target)) return;
 
-  // Keep the menu open when clicking My Account
+  
   const accountButton = e.target.closest("button");
 
   if (
@@ -346,19 +346,17 @@ document.addEventListener("click", function (e) {
     return;
   }
 
-  // Close the menu when clicking anywhere outside
+
   menu.remove();
 });
 
 
 
-// ===============================
-// LOGIN MAGIC ANIMATION
-// ===============================
+
 
 window.playLoginAnimation = function () {
 
-  // আগে থেকে animation থাকলে আরেকটা তৈরি হবে না
+ 
   if (document.querySelector(".login-animation-overlay")) {
     return;
   }
@@ -392,7 +390,6 @@ window.playLoginAnimation = function () {
 
   document.body.appendChild(overlay);
 
-  // Animation শেষ হওয়ার পর login popup খুলবে
   setTimeout(() => {
 
     overlay.style.transition = "opacity 0.7s ease";
@@ -401,7 +398,7 @@ window.playLoginAnimation = function () {
     setTimeout(() => {
       overlay.remove();
 
-      // তোমার existing login modal
+     
       openAuthModal();
 
     }, 700);
