@@ -349,3 +349,62 @@ document.addEventListener("click", function (e) {
   // Close the menu when clicking anywhere outside
   menu.remove();
 });
+
+
+
+// ===============================
+// LOGIN MAGIC ANIMATION
+// ===============================
+
+window.playLoginAnimation = function () {
+
+  // আগে থেকে animation থাকলে আরেকটা তৈরি হবে না
+  if (document.querySelector(".login-animation-overlay")) {
+    return;
+  }
+
+  const overlay = document.createElement("div");
+  overlay.className = "login-animation-overlay";
+
+  overlay.innerHTML = `
+    <div class="login-animation-scene">
+
+      <div class="login-animation-text">
+        <span>Welcome</span> to ALVE SHOP
+      </div>
+
+      <div class="magic-person">
+        🚶
+      </div>
+
+      <div class="magic-bag">
+        💼
+      </div>
+
+      <div class="magic-sparkles">
+        🪄✨
+      </div>
+
+      <div class="magic-light"></div>
+
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  // Animation শেষ হওয়ার পর login popup খুলবে
+  setTimeout(() => {
+
+    overlay.style.transition = "opacity 0.7s ease";
+    overlay.style.opacity = "0";
+
+    setTimeout(() => {
+      overlay.remove();
+
+      // তোমার existing login modal
+      openAuthModal();
+
+    }, 700);
+
+  }, 8500);
+};
