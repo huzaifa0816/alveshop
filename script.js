@@ -100,13 +100,9 @@ window.loginUser = async function () {
     return;
   }
 
-  alert("Login successful! Welcome to ALVE SHOP.");
-
   window.closeAuthModal();
-
-  console.log("Logged in user:", data.user);
-
-  await updateAuthButton();
+console.log("Logged in user:", data.user);
+await updateAuthButton();
 };
 
 
