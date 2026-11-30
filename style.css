@@ -1432,3 +1432,48 @@ header.navbar {
 .auth-login-message {
     display: none !important;
 }
+/* Mobile Account Menu Fix */
+#mobileAccountMenuButton {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  #mobileAccountMenuButton {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #171020;
+    color: #fff;
+    border: 1px solid #6734a8;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  #accountQuickLinks {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    z-index: 9999;
+    width: 190px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background: #100b18;
+    border: 1px solid #6734a8;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  }
+
+  #accountQuickLinks.mobile-menu-open {
+    display: flex;
+  }
+
+  #accountQuickLinks button {
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
