@@ -225,7 +225,9 @@ window.showAccountMenu = function () {
     <button onclick="showProfile()">
       👤 Profile
     </button>
-
+<button onclick="openWallet()">
+  💰 Wallet
+</button>
     <button onclick="showOrders()">
       📦 My Orders
     </button>
