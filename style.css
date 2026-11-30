@@ -1175,29 +1175,3 @@ header.navbar {
     font-size: 12px;
   }
 }
-#registerForm input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 16px 20px;
-  margin-bottom: 18px;
-  background: #11111a;
-  border: 1px solid #30303d;
-  border-radius: 12px;
-  color: #ffffff;
-  font-size: 16px;
-  outline: none;
-  transition: 0.3s ease;
-}
-
-#registerForm input:focus {
-  border-color: #8b3dff;
-  box-shadow: 0 0 12px rgba(139, 61, 255, 0.25);
-}
-
-#registerForm {
-  width: 100%;
-}
-
-#registerForm input::placeholder {
-  color: #888;
-}
