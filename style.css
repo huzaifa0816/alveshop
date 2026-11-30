@@ -768,3 +768,40 @@
   background: #7c3aed;
   border-color: #7c3aed;
 }
+/* Login & Register Navbar Buttons */
+.login-btn,
+.register-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px !important;
+  min-width: 95px;
+  height: 46px;
+  box-sizing: border-box;
+  border: 1px solid rgba(139, 92, 246, 0.45) !important;
+  border-radius: 12px !important;
+  color: #ffffff !important;
+  background: rgba(124, 58, 237, 0.10) !important;
+  text-decoration: none !important;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.login-btn:hover,
+.register-btn:hover {
+  background: #7c3aed !important;
+  border-color: #7c3aed !important;
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Navbar spacing */
+.login-btn {
+  margin-right: 10px !important;
+}
+
+.register-btn {
+  margin-left: 0 !important;
+}
