@@ -189,17 +189,24 @@ if (registerButton) {
 
     // Create 4 quick links beside My Account
     const quickLinks = document.createElement("div");
-    quickLinks.id = "accountQuickLinks";
+quickLinks.id = "accountQuickLinks";
 
-    quickLinks.innerHTML = `
-      <button onclick="showProfile()">👤 Profile</button>
-      <button onclick="openWallet()">💰 Wallet</button>
-      <button onclick="showOrders()">📦 My Orders</button>
-      <button onclick="showDownloads()">💾 Downloads</button>
-    `;
+quickLinks.innerHTML = `
+    <button onclick="showProfile()">👤 Profile</button>
+    <button onclick="openWallet()">💰 Wallet</button>
+    <button onclick="showOrders()">📦 My Orders</button>
+    <button onclick="showDownloads()">💾 Downloads</button>
+`;
 
-    loginButton.insertAdjacentElement("afterend", quickLinks);
+const accountMenuButton = document.createElement("button");
+accountMenuButton.id = "mobileAccountMenuButton";
+accountMenuButton.textContent = "☰ Account";
+accountMenuButton.onclick = function () {
+    quickLinks.classList.toggle("mobile-menu-open");
+};
 
+loginButton.insertAdjacentElement("afterend", accountMenuButton);
+accountMenuButton.insertAdjacentElement("afterend", quickLinks);
   } else {
     const registerButton = document.querySelector(".register-btn");
 
