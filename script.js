@@ -165,7 +165,7 @@ async function updateAuthButton() {
     loginButton.textContent = "Login";
    loginButton.onclick = function (e) {
   e.preventDefault();
-  showLoginAnimation();
+  playLoginAnimation();
 };
   }
 }
