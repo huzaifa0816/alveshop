@@ -1401,3 +1401,34 @@ header.navbar {
     position: relative;
     z-index: 5;
 }
+/* LOGIN: Remove character image */
+.auth-modal:has(#loginForm[style*="display: block"])
+.register-3d-scene {
+    display: none !important;
+}
+
+/* LOGIN: Clean purple background */
+.auth-modal:has(#loginForm[style*="display: block"])
+.auth-brand {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(130, 50, 255, .22), transparent 45%),
+        linear-gradient(135deg, #160d25, #0c0b14) !important;
+}
+
+/* REGISTER: Show character image */
+.auth-modal:has(#registerForm[style*="display: block"])
+.register-3d-scene {
+    display: block !important;
+}
+
+/* LOGIN: Show welcome text */
+.auth-modal:has(#loginForm[style*="display: block"])
+.auth-login-message {
+    display: block !important;
+}
+
+/* REGISTER: Hide old login text */
+.auth-modal:has(#registerForm[style*="display: block"])
+.auth-login-message {
+    display: none !important;
+}
