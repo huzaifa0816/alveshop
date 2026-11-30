@@ -1,28 +1,7 @@
-window.loginUser = async function () {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+// ===============================
+// SUPABASE CONFIGURATION
+// ===============================
 
-  if (!email || !password) {
-    alert("Please enter your email and password.");
-    return;
-  }
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    alert("Login failed: " + error.message);
-    return;
-  }
-
-  alert("Login successful! Welcome to ALVE SHOP.");
-
-  closeAuthModal();
-
-  console.log("Logged in user:", data.user);
-};
 const SUPABASE_URL = "https://lvjcvmpytnwweckrhtjf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_g8SteLwdjRXBY-BFjXr7_g_NbKk_wt-";
 
@@ -30,37 +9,46 @@ const supabaseClient = supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-function buy(product){alert(product + " selected!\n\nConnect your payment gateway here to complete checkout.");}
-function openAuthModal() {
+
+
+// ===============================
+// BUY PRODUCT
+// ===============================
+
+window.buy = function (product) {
+  alert(
+    product +
+    " selected!\n\nConnect your payment gateway here to complete checkout."
+  );
+};
+
+
+// ===============================
+// AUTH MODAL
+// ===============================
+
+window.openAuthModal = function () {
   const modal = document.getElementById("authModal");
 
   if (modal) {
     modal.classList.add("show");
+    window.showLogin();
   }
-}
+};
 
-function closeAuthModal() {
+window.closeAuthModal = function () {
   const modal = document.getElementById("authModal");
 
   if (modal) {
     modal.classList.remove("show");
   }
-}
-function showLogin() {
-  document.getElementById("loginForm").style.display = "block";
-  document.getElementById("registerForm").style.display = "none";
+};
 
-  document.getElementById("loginTab").classList.add("active");
-  document.getElementById("registerTab").classList.remove("active");
-}
 
-function showRegister() {
-  document.getElementById("loginForm").style.display = "none";
-  document.getElementById("registerForm").style.display = "block";
+// ===============================
+// LOGIN / REGISTER TABS
+// ===============================
 
-  document.getElementById("registerTab").classList.add("active");
-  document.getElementById("loginTab").classList.remove("active");
-}
 window.showLogin = function () {
   const loginForm = document.getElementById("loginForm");
   const registerForm = document.getElementById("registerForm");
@@ -86,20 +74,26 @@ window.showRegister = function () {
   if (loginTab) loginTab.classList.remove("active");
   if (registerTab) registerTab.classList.add("active");
 };
-window.registerUser = async function registerUser() {
-  window.loginUser = async function () {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+
+
+// ===============================
+// LOGIN USER
+// ===============================
+
+window.loginUser = async function () {
+  const email = document.getElementById("loginEmail")?.value.trim();
+  const password = document.getElementById("loginPassword")?.value;
 
   if (!email || !password) {
     alert("Please enter your email and password.");
     return;
   }
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
   if (error) {
     alert("Login failed: " + error.message);
@@ -108,13 +102,22 @@ window.registerUser = async function registerUser() {
 
   alert("Login successful! Welcome to ALVE SHOP.");
 
-  closeAuthModal();
+  window.closeAuthModal();
 
   console.log("Logged in user:", data.user);
+
+  await updateAuthButton();
 };
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
-  const confirmPassword = document.getElementById("registerConfirm").value;
+
+
+// ===============================
+// REGISTER USER
+// ===============================
+
+window.registerUser = async function () {
+  const email = document.getElementById("registerEmail")?.value.trim();
+  const password = document.getElementById("registerPassword")?.value;
+  const confirmPassword = document.getElementById("registerConfirm")?.value;
 
   if (!email || !password || !confirmPassword) {
     alert("Please fill in all fields.");
@@ -145,30 +148,46 @@ window.registerUser = async function registerUser() {
     "Account created successfully!\n\nPlease check your email to confirm your account."
   );
 
-  showLogin();
-}
+  window.showLogin();
+};
+
+
+// ===============================
+// UPDATE LOGIN BUTTON
+// ===============================
+
 async function updateAuthButton() {
   const loginButton = document.querySelector(".login-btn");
 
   if (!loginButton) return;
 
-  const { data: { session } } = await supabaseClient.auth.getSession();
+  const { data: { session } } =
+    await supabaseClient.auth.getSession();
 
   if (session) {
     loginButton.textContent = "My Account";
+
     loginButton.onclick = function (e) {
-  e.preventDefault();
-  e.stopPropagation();
-  showAccountMenu();
-};
+      e.preventDefault();
+      e.stopPropagation();
+      window.showAccountMenu();
+    };
+
   } else {
     loginButton.textContent = "Login";
-   loginButton.onclick = function (e) {
-  e.preventDefault();
-  playLoginAnimation();
-};
+
+    loginButton.onclick = function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.playLoginAnimation();
+    };
   }
 }
+
+
+// ===============================
+// AUTH STATE CHANGE
+// ===============================
 
 supabaseClient.auth.onAuthStateChange(function () {
   updateAuthButton();
@@ -177,7 +196,13 @@ supabaseClient.auth.onAuthStateChange(function () {
 document.addEventListener("DOMContentLoaded", function () {
   updateAuthButton();
 });
-function showAccountMenu() {
+
+
+// ===============================
+// ACCOUNT MENU
+// ===============================
+
+window.showAccountMenu = function () {
   const existing = document.getElementById("accountMenu");
 
   if (existing) {
@@ -188,42 +213,50 @@ function showAccountMenu() {
   const menu = document.createElement("div");
   menu.id = "accountMenu";
 
- menu.innerHTML = `
-  <div class="account-menu-title">My Account</div>
+  menu.innerHTML = `
+    <div class="account-menu-title">My Account</div>
 
-  <div class="account-menu-email" id="accountEmail">
-    Loading...
-  </div>
+    <div class="account-menu-email" id="accountEmail">
+      Loading...
+    </div>
 
-  <hr>
+    <hr>
 
-  <button onclick="showProfile()">
-    👤 Profile
-  </button>
+    <button onclick="showProfile()">
+      👤 Profile
+    </button>
 
-  <button onclick="showOrders()">
-    📦 My Orders
-  </button>
+    <button onclick="showOrders()">
+      📦 My Orders
+    </button>
 
-  <button onclick="showDownloads()">
-    💾 Downloads
-  </button>
+    <button onclick="showDownloads()">
+      💾 Downloads
+    </button>
 
-  <hr>
+    <hr>
 
-  <button onclick="logoutUser()">
-    🚪 Logout
-  </button>
-`;
+    <button onclick="logoutUser()">
+      🚪 Logout
+    </button>
+  `;
 
   document.body.appendChild(menu);
 
-  supabaseClient.auth.getUser().then(({ data }) => {
-    if (data.user) {
-      document.getElementById("accountEmail").textContent = data.user.email;
+  supabaseClient.auth.getUser().then(({ data, error }) => {
+    const emailElement = document.getElementById("accountEmail");
+
+    if (emailElement && data.user) {
+      emailElement.textContent = data.user.email;
     }
   });
-}
+};
+
+
+// ===============================
+// PROFILE
+// ===============================
+
 window.showProfile = async function () {
   const { data, error } = await supabaseClient.auth.getUser();
 
@@ -235,6 +268,7 @@ window.showProfile = async function () {
   const user = data.user;
 
   const existing = document.getElementById("profilePanel");
+
   if (existing) existing.remove();
 
   const panel = document.createElement("div");
@@ -250,7 +284,7 @@ window.showProfile = async function () {
 
       <div class="profile-info">
         <label>Email Address</label>
-        <div>${user.email}</div>
+        <div id="profileUserEmail"></div>
       </div>
 
       <div class="profile-info">
@@ -265,12 +299,24 @@ window.showProfile = async function () {
   `;
 
   document.body.appendChild(panel);
+
+  const emailElement = document.getElementById("profileUserEmail");
+
+  if (emailElement) {
+    emailElement.textContent = user.email;
+  }
 };
 
 window.closeProfile = function () {
   const panel = document.getElementById("profilePanel");
+
   if (panel) panel.remove();
 };
+
+
+// ===============================
+// MY ORDERS
+// ===============================
 
 window.showOrders = async function () {
   const { data: { user }, error: userError } =
@@ -310,9 +356,20 @@ window.showOrders = async function () {
   alert(message);
 };
 
+
+// ===============================
+// DOWNLOADS
+// ===============================
+
 window.showDownloads = function () {
   alert("Downloads\n\nYour purchased products will appear here.");
 };
+
+
+// ===============================
+// LOGOUT
+// ===============================
+
 window.logoutUser = async function () {
   const { error } = await supabaseClient.auth.signOut();
 
@@ -322,46 +379,47 @@ window.logoutUser = async function () {
   }
 
   const menu = document.getElementById("accountMenu");
+
   if (menu) menu.remove();
 
-  updateAuthButton();
+  await updateAuthButton();
 
   alert("Logged out successfully.");
 };
+
+
+// ===============================
+// CLOSE ACCOUNT MENU OUTSIDE CLICK
+// ===============================
+
 document.addEventListener("click", function (e) {
   const menu = document.getElementById("accountMenu");
 
   if (!menu) return;
 
-
   if (menu.contains(e.target)) return;
 
-  
-  const accountButton = e.target.closest("button");
+  const accountButton = e.target.closest(".login-btn");
 
-  if (
-    accountButton &&
-    accountButton.textContent.includes("My Account")
-  ) {
+  if (accountButton && accountButton.textContent.includes("My Account")) {
     return;
   }
-
 
   menu.remove();
 });
 
 
-
-
+// ===============================
+// LOGIN ANIMATION
+// ===============================
 
 window.playLoginAnimation = function () {
-
- 
   if (document.querySelector(".login-animation-overlay")) {
     return;
   }
 
   const overlay = document.createElement("div");
+
   overlay.className = "login-animation-overlay";
 
   overlay.innerHTML = `
@@ -391,16 +449,12 @@ window.playLoginAnimation = function () {
   document.body.appendChild(overlay);
 
   setTimeout(() => {
-
     overlay.style.transition = "opacity 0.7s ease";
     overlay.style.opacity = "0";
 
     setTimeout(() => {
       overlay.remove();
-
-     
-      openAuthModal();
-
+      window.openAuthModal();
     }, 700);
 
   }, 8500);
