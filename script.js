@@ -308,13 +308,23 @@ window.showProfile = async function () {
   const panel = document.createElement("div");
   panel.id = "profilePanel";
 
-  panel.innerHTML = `
+    panel.innerHTML = `
     <div class="profile-box">
       <button class="profile-close" onclick="closeProfile()">×</button>
 
       <h2>My Profile</h2>
 
       <div class="profile-avatar">👤</div>
+
+      <div class="profile-info">
+        <label>Full Name</label>
+        <div id="profileUserName">Loading...</div>
+      </div>
+
+      <div class="profile-info">
+        <label>Phone Number</label>
+        <div id="profileUserPhone">Loading...</div>
+      </div>
 
       <div class="profile-info">
         <label>Email Address</label>
@@ -331,6 +341,17 @@ window.showProfile = async function () {
       </button>
     </div>
   `;
+
+  const metadata = user.user_metadata || {};
+
+  const firstName = metadata.first_name || metadata.firstName || metadata.firstname || "";
+  const lastName = metadata.last_name || metadata.lastName || metadata.lastname || "";
+  const fullName = metadata.full_name || metadata.name || `${firstName} ${lastName}`.trim();
+  const phone = metadata.phone || metadata.phone_number || metadata.phoneNumber || "";
+
+  panel.querySelector("#profileUserName").textContent = fullName || "Not provided";
+  panel.querySelector("#profileUserPhone").textContent = phone || "Not provided";
+  panel.querySelector("#profileUserEmail").textContent = user.email || "";
 
   document.body.appendChild(panel);
 
