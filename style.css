@@ -1477,3 +1477,22 @@ header.navbar {
     white-space: nowrap;
   }
 }
+@media (max-width: 800px) {
+    #accountQuickLinks {
+        display: none !important;
+    }
+
+    #accountQuickLinks.mobile-menu-open {
+        display: flex !important;
+        flex-direction: column !important;
+        position: absolute;
+        top: 70px;
+        right: 10px;
+        z-index: 9999;
+        background: #100b18;
+        border: 1px solid #6734a8;
+        border-radius: 12px;
+        padding: 10px;
+        margin: 0;
+    }
+}
