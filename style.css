@@ -1209,3 +1209,168 @@ header.navbar {
 #registerPhone {
     width: 100% !important;
 }
+/* ==================================
+   ALVE SHOP REGISTER 3D SCENE
+================================== */
+
+.auth-brand {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.auth-brand-content {
+    position: relative;
+    z-index: 5;
+}
+
+.auth-login-message,
+.auth-register-message {
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.auth-register-message {
+    display: none;
+}
+
+/* Register tab active */
+.auth-modal:has(#registerForm[style*="display: block"])
+.auth-register-message {
+    display: block;
+    animation: registerTextIn .7s ease both;
+}
+
+.auth-modal:has(#registerForm[style*="display: block"])
+.auth-login-message {
+    display: none;
+}
+
+/* 3D Character Scene */
+.register-3d-scene {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 62%;
+    overflow: hidden;
+    border-radius: 0 0 0 24px;
+    z-index: 1;
+    perspective: 1000px;
+}
+
+.register-3d-scene img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform-origin: center bottom;
+    animation: characterFloat 5s ease-in-out infinite;
+    filter: saturate(1.08);
+}
+
+.scene-glow {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(0deg,
+        rgba(12, 8, 22, .2),
+        transparent 55%),
+        radial-gradient(circle at 50% 70%,
+        rgba(150, 50, 255, .22),
+        transparent 65%);
+    pointer-events: none;
+    animation: glowPulse 3s ease-in-out infinite alternate;
+}
+
+.scene-sparkle {
+    position: absolute;
+    color: #d98cff;
+    text-shadow: 0 0 12px #a855f7;
+    animation: sparkleFloat 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.sparkle-one {
+    top: 15%;
+    left: 18%;
+    font-size: 22px;
+}
+
+.sparkle-two {
+    top: 35%;
+    right: 12%;
+    font-size: 28px;
+    animation-delay: 1s;
+}
+
+.sparkle-three {
+    bottom: 25%;
+    left: 8%;
+    font-size: 18px;
+    animation-delay: 1.7s;
+}
+
+/* Register mode scene */
+.auth-modal:has(#registerForm[style*="display: block"])
+.register-3d-scene {
+    animation: sceneEnter .8s ease both;
+}
+
+/* Animations */
+@keyframes characterFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-8px) scale(1.015);
+    }
+}
+
+@keyframes glowPulse {
+    from {
+        opacity: .55;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes sparkleFloat {
+    0%, 100% {
+        opacity: .25;
+        transform: translateY(0) scale(.7);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-18px) scale(1.2);
+    }
+}
+
+@keyframes registerTextIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sceneEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .register-3d-scene {
+        display: none;
+    }
+}
