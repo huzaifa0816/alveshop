@@ -1175,3 +1175,37 @@ header.navbar {
     font-size: 12px;
   }
 }
+/* FIX REGISTER FORM INPUTS */
+#registerForm input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #11111b !important;
+    color: #ffffff !important;
+    border: 1px solid #30303d !important;
+    border-radius: 12px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 14px;
+    font-size: 16px;
+    outline: none;
+}
+
+#registerForm input::placeholder {
+    color: #92929e !important;
+}
+
+#registerForm input:focus {
+    border-color: #9333ea !important;
+    box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.15);
+}
+
+/* FIRST NAME & LAST NAME */
+#registerFirstName,
+#registerLastName {
+    width: calc(50% - 7px) !important;
+    display: inline-block;
+}
+
+/* PHONE NUMBER */
+#registerPhone {
+    width: 100% !important;
+}
