@@ -167,13 +167,11 @@ async function updateAuthButton() {
   document.getElementById("accountQuickLinks")?.remove();
 
   if (session) {
-    // Hide Register button when logged in
-document.querySelectorAll("a, button").forEach((el) => {
-  if (el.textContent.trim().toLowerCase() === "register") {
-    el.style.display = "none";
-  }
+ const registerButton = document.querySelector(".register-btn");
 
-});
+if (registerButton) {
+  registerButton.style.setProperty("display", "none", "important");
+}
     loginButton.textContent = "My Account";
 
     loginButton.onclick = function (e) {
@@ -196,12 +194,11 @@ document.querySelectorAll("a, button").forEach((el) => {
     loginButton.insertAdjacentElement("afterend", quickLinks);
 
   } else {
-    // Show Register button when logged out
-document.querySelectorAll("a, button").forEach((el) => {
-  if (el.textContent.trim().toLowerCase() === "register") {
-    el.style.display = "";
-  }
-});
+    const registerButton = document.querySelector(".register-btn");
+
+if (registerButton) {
+  registerButton.style.setProperty("display", "inline-block", "important");
+}
     loginButton.textContent = "Login";
 
     loginButton.onclick = function (e) {
