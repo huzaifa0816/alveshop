@@ -197,7 +197,7 @@ if (registerButton) {
     const registerButton = document.querySelector(".register-btn");
 
 if (registerButton) {
-  registerButton.style.setProperty("display", "inline-block", "important");
+  registerButton.style.removeProperty("display");
 }
     loginButton.textContent = "Login";
 
