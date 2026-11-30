@@ -843,3 +843,260 @@
   transform: translateY(-2px);
   box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
 }
+/* =====================================
+   ALVE SHOP WALLET DESIGN
+===================================== */
+
+#walletPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+}
+
+.wallet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.wallet-box {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #0d0b14;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 24px;
+  color: #ffffff;
+  box-shadow: 0 0 50px rgba(124, 58, 237, 0.15);
+}
+
+.wallet-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #21152f;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.wallet-header {
+  margin-bottom: 25px;
+}
+
+.wallet-logo {
+  color: #a78bfa;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.wallet-header h2 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.wallet-header p {
+  color: #9993aa;
+  margin: 0;
+}
+
+.wallet-balance-card {
+  padding: 25px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #4c1d95, #7c3aed, #a855f7);
+  margin-bottom: 20px;
+}
+
+.wallet-balance-card p {
+  margin: 0 0 12px;
+  opacity: 0.85;
+}
+
+.wallet-balance-card h1 {
+  font-size: 38px;
+  margin: 0;
+}
+
+.wallet-balance-card span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.wallet-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.wallet-actions button {
+  flex: 1;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #7c3aed;
+  background: #7c3aed;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wallet-actions button:nth-child(2) {
+  background: transparent;
+  border-color: #332442;
+}
+
+#walletTopupSection {
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 1px solid #30223f;
+  border-radius: 16px;
+  background: #12101a;
+}
+
+#walletTopupSection h3 {
+  margin-top: 0;
+}
+
+.wallet-amount-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.wallet-amount-options button {
+  padding: 11px 5px;
+  border: 1px solid #6d28d9;
+  background: #1c1429;
+  color: white;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.wallet-amount-options button:hover {
+  background: #7c3aed;
+}
+
+#walletTopupSection label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #c4b5fd;
+}
+
+#walletCustomAmount {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #3b2b4d;
+  background: #08070c;
+  color: white;
+  font-size: 16px;
+}
+
+.wallet-note {
+  font-size: 13px;
+  color: #a5a0b5;
+  line-height: 1.6;
+}
+
+.wallet-submit {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wallet-history h3 {
+  margin-bottom: 15px;
+}
+
+.wallet-empty {
+  text-align: center;
+  padding: 30px 15px;
+  color: #8b849b;
+  background: #12101a;
+  border-radius: 12px;
+}
+
+.wallet-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  margin-bottom: 10px;
+  border: 1px solid #2b2038;
+  border-radius: 12px;
+  background: #12101a;
+}
+
+.wallet-history-item small {
+  display: block;
+  margin-top: 5px;
+  color: #8b849b;
+}
+
+.wallet-history-right {
+  text-align: right;
+}
+
+.wallet-status {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.wallet-status.pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #fbbf24;
+}
+
+.wallet-status.approved,
+.wallet-status.completed {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.wallet-status.rejected,
+.wallet-status.failed,
+.wallet-status.cancelled {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+@media (max-width: 600px) {
+  .wallet-box {
+    padding: 22px 16px;
+  }
+
+  .wallet-balance-card h1 {
+    font-size: 32px;
+  }
+
+  .wallet-amount-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
