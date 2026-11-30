@@ -805,3 +805,41 @@
 .register-btn {
   margin-left: 0 !important;
 }
+/* Make Login & Register look exactly the same */
+.login-btn,
+.register-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 127px !important;
+  height: 59px !important;
+
+  padding: 0 !important;
+  margin: 0 10px !important;
+
+  box-sizing: border-box !important;
+
+  border: 1px solid rgba(139, 92, 246, 0.45) !important;
+  border-radius: 12px !important;
+
+  background: rgba(124, 58, 237, 0.12) !important;
+  color: #ffffff !important;
+
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+
+  text-decoration: none !important;
+  line-height: 1 !important;
+
+  transition: all 0.25s ease !important;
+}
+
+.login-btn:hover,
+.register-btn:hover {
+  background: #7c3aed !important;
+  border-color: #7c3aed !important;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
+}
