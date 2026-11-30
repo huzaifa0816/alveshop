@@ -1374,3 +1374,30 @@ header.navbar {
         display: none;
     }
 }
+/* REGISTER SCENE FULL HEIGHT FIX */
+.register-3d-scene {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: inherit !important;
+    overflow: hidden !important;
+}
+
+.register-3d-scene img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* Hide duplicate text over the image */
+.auth-register-message {
+    display: none !important;
+}
+
+/* Keep logo above the background */
+.auth-brand-content {
+    position: relative;
+    z-index: 5;
+}
