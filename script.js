@@ -115,11 +115,17 @@ window.loginUser = async function () {
 // ===============================
 
 window.registerUser = async function () {
+  const firstName = document.getElementById("registerFirstName")?.value.trim();
+const lastName = document.getElementById("registerLastName")?.value.trim();
+const phone = document.getElementById("registerPhone")?.value.trim();
   const email = document.getElementById("registerEmail")?.value.trim();
   const password = document.getElementById("registerPassword")?.value;
   const confirmPassword = document.getElementById("registerConfirm")?.value;
 
-  if (!email || !password || !confirmPassword) {
+if (!firstName || !lastName || !phone || !email || !password || !confirmPassword) {
+  alert("Please fill in all fields.");
+  return;
+}
     alert("Please fill in all fields.");
     return;
   }
@@ -134,10 +140,17 @@ window.registerUser = async function () {
     return;
   }
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
-  });
+const { data, error } = await supabaseClient.auth.signUp({
+  email: email,
+  password: password,
+  options: {
+    data: {
+      first_name: firstName,
+      last_name: lastName,
+      phone: phone
+    }
+  }
+});
 
   if (error) {
     alert("Registration failed: " + error.message);
