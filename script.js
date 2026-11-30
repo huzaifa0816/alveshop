@@ -126,9 +126,7 @@ if (!firstName || !lastName || !phone || !email || !password || !confirmPassword
   alert("Please fill in all fields.");
   return;
 }
-    alert("Please fill in all fields.");
-    return;
-  }
+   
 
   if (password !== confirmPassword) {
     alert("Passwords do not match.");
