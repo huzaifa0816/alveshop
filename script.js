@@ -173,41 +173,34 @@ async function updateAuthButton() {
   // Remove old account navigation if it exists
   document.getElementById("accountQuickLinks")?.remove();
 
-  if (session) {
- const registerButton = document.querySelector(".register-btn");
+ if (session) {
+    const registerButton = document.querySelector(".register-btn");
 
-if (registerButton) {
-  registerButton.style.setProperty("display", "none", "important");
-}
+    if (registerButton) {
+        registerButton.style.setProperty("display", "none", "important");
+    }
+
     loginButton.textContent = "My Account";
 
     loginButton.onclick = function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      showAccountMenu();
+        e.preventDefault();
+        e.stopPropagation();
+        showAccountMenu();
     };
 
-    // Create 4 quick links beside My Account
     const quickLinks = document.createElement("div");
-quickLinks.id = "accountQuickLinks";
+    quickLinks.id = "accountQuickLinks";
 
-quickLinks.innerHTML = `
-    <button onclick="showProfile()">👤 Profile</button>
-    <button onclick="openWallet()">💰 Wallet</button>
-    <button onclick="showOrders()">📦 My Orders</button>
-    <button onclick="showDownloads()">💾 Downloads</button>
-`;
+    quickLinks.innerHTML = `
+        <button onclick="showProfile()">👤 Profile</button>
+        <button onclick="openWallet()">💰 Wallet</button>
+        <button onclick="showOrders()">📦 My Orders</button>
+        <button onclick="showDownloads()">💾 Downloads</button>
+    `;
 
-const accountMenuButton = document.createElement("button");
-accountMenuButton.id = "mobileAccountMenuButton";
-accountMenuButton.textContent = "☰ Account";
-accountMenuButton.onclick = function () {
-    quickLinks.classList.toggle("mobile-menu-open");
-};
+    loginButton.insertAdjacentElement("afterend", quickLinks);
 
-loginButton.insertAdjacentElement("afterend", accountMenuButton);
-accountMenuButton.insertAdjacentElement("afterend", quickLinks);
-  } else {
+} else {
     const registerButton = document.querySelector(".register-btn");
 
 if (registerButton) {
